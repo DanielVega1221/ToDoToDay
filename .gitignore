@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+build/
+coverage/
+.vscode/
+.idea/
+*.local
+*.log
+.env*
+.DS_Store
+Thumbs.db
+desktop.ini

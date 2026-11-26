@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Tokens de marca: la UI y el icono comparten el mismo azul. */
+@theme {
+  --color-brand: #0067c0;
+  --color-brand-hover: #005a9e;
+  --color-canvas: #eef1f6;
+}
+
+@layer base {
+  html {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--color-canvas);
+    color: #111827;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* Barra de desplazamiento fina, acorde con una ventana compacta. */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

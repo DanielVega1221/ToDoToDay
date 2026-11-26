@@ -1,0 +1,75 @@
+{
+  "name": "todotoday",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Widget de tareas pendientes para escritorio, con temporizadores y alerta sonora. Sin cuentas ni conexión.",
+  "author": "Gonzalo Daniel Vega",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DanielVega1221/ToDoToDay.git"
+  },
+  "homepage": "https://github.com/DanielVega1221/ToDoToDay#readme",
+  "bugs": {
+    "url": "https://github.com/DanielVega1221/ToDoToDay/issues"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "typescript",
+    "vite",
+    "widget",
+    "tareas",
+    "offline"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --port=3000",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "dist:win": "npm run build && electron-builder --win --x64 --dir && node electron/build-local.cjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "com.todotoday.widget.tareas",
+    "productName": "ToDoToDay",
+    "directories": {
+      "output": "release"
+    },
+    "compression": "maximum",
+    "afterPack": "electron/afterPack.cjs",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/**/*",
+      "package.json",
+      "!node_modules/**"
+    ]
+  }
+}
